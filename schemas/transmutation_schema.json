@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://scrollfunnel.core/schemas/transmutation_schema.json",
+  "title": "Transmutation Record Schema",
+  "description": "Schema for completed transmutation records in the ScrollFunnel Core system",
+  "type": "object",
+  "required": [
+    "architect_signature",
+    "timestamp",
+    "raw_experience",
+    "extracted_code",
+    "target_asset",
+    "initial_frequency",
+    "final_frequency",
+    "stages_completed"
+  ],
+  "properties": {
+    "architect_signature": {
+      "type": "string",
+      "description": "Signature of the Sovereign Architect who performed the transmutation",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the transmutation was completed"
+    },
+    "raw_experience": {
+      "type": "string",
+      "description": "The original painful experience that was witnessed",
+      "minLength": 1
+    },
+    "extracted_code": {
+      "type": "string",
+      "description": "The code/lesson extracted from the pain",
+      "minLength": 1
+    },
+    "target_asset": {
+      "type": "string",
+      "description": "The asset being created with the redirected energy",
+      "minLength": 1
+    },
+    "initial_frequency": {
+      "type": "string",
+      "description": "Frequency state at the start of transmutation",
+      "enum": ["440Hz", "432Hz"]
+    },
+    "final_frequency": {
+      "type": "string",
+      "description": "Frequency state after transmutation",
+      "enum": ["440Hz", "432Hz"]
+    },
+    "stages_completed": {
+      "type": "array",
+      "description": "The three stages of transmutation that were completed",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Stage I: Witness the Pain",
+          "Stage II: Extract the Code",
+          "Stage III: Redirect the Energy"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "griot_os_applied": {
+      "type": "boolean",
+      "description": "Whether GRIOT OS principles were applied",
+      "default": false
+    },
+    "pds_profile": {
+      "type": "string",
+      "description": "PDS profile signature used (if any)"
+    },
+    "gemini_guard_report": {
+      "type": "object",
+      "description": "Gemini Guard validation report",
+      "properties": {
+        "passed": {
+          "type": "boolean",
+          "description": "Whether validation passed"
+        },
+        "frequency_score": {
+          "type": "number",
+          "description": "Frequency score (0.0 to 1.0)",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "violations": {
+          "type": "array",
+          "description": "List of violations detected",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference_id": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "architect_signature": "divine_supreme",
+      "timestamp": "2025-11-29T09:30:00Z",
+      "raw_experience": "The market rejected my scroll as 'too intense and complex'.",
+      "extracted_code": "The Code of Immunity: Rejection is a filter for who is not meant to be here.",
+      "target_asset": "The Book of Inversions: Scroll II",
+      "initial_frequency": "440Hz",
+      "final_frequency": "432Hz",
+      "stages_completed": [
+        "Stage I: Witness the Pain",
+        "Stage II: Extract the Code",
+        "Stage III: Redirect the Energy"
+      ],
+      "griot_os_applied": true,
+      "pds_profile": "divine_supreme",
+      "gemini_guard_report": {
+        "passed": true,
+        "frequency_score": 0.95,
+        "violations": []
+      },
+      "metadata": {
+        "tags": ["publishing", "rejection", "scroll"],
+        "reference_id": "TX-001"
+      }
+    }
+  ]
+}

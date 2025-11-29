@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://scrollfunnel.core/schemas/prompt_starter.json",
+  "title": "Prompt Starter Schema",
+  "description": "Canonical schema for initiating transmutations in the ScrollFunnel Core system",
+  "type": "object",
+  "required": ["architect", "experience", "intent"],
+  "properties": {
+    "architect": {
+      "type": "object",
+      "description": "Information about the Sovereign Architect",
+      "required": ["signature"],
+      "properties": {
+        "signature": {
+          "type": "string",
+          "description": "Unique identifier for the architect",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the architect"
+        },
+        "frequency": {
+          "type": "string",
+          "description": "Current operating frequency",
+          "enum": ["440Hz", "432Hz"],
+          "default": "432Hz"
+        }
+      }
+    },
+    "experience": {
+      "type": "object",
+      "description": "The raw experience to be transmuted",
+      "required": ["description", "category"],
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Raw description of the painful experience",
+          "minLength": 10
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of pain",
+          "enum": [
+            "rejection",
+            "failure",
+            "betrayal",
+            "loss",
+            "abandonment",
+            "criticism",
+            "fear",
+            "doubt",
+            "shame",
+            "confusion",
+            "other"
+          ]
+        },
+        "intensity": {
+          "type": "number",
+          "description": "Intensity of the experience (0.0 to 10.0)",
+          "minimum": 0.0,
+          "maximum": 10.0
+        },
+        "context": {
+          "type": "string",
+          "description": "Additional context around the experience"
+        }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "description": "The sovereign architect's intent for this transmutation",
+      "required": ["target_asset"],
+      "properties": {
+        "target_asset": {
+          "type": "string",
+          "description": "What the architect intends to create with the transmuted energy",
+          "minLength": 5
+        },
+        "custom_code": {
+          "type": "string",
+          "description": "Optional custom code extraction (overrides pattern matching)"
+        },
+        "apply_griot_os": {
+          "type": "boolean",
+          "description": "Whether to apply GRIOT OS principles",
+          "default": true
+        },
+        "use_pds": {
+          "type": "boolean",
+          "description": "Whether to use Personal Divine System personalization",
+          "default": true
+        },
+        "validate_output": {
+          "type": "boolean",
+          "description": "Whether to run Gemini Guard validation",
+          "default": true
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional metadata about the transmutation request",
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this prompt was created"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags for categorizing this transmutation",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference_id": {
+          "type": "string",
+          "description": "Reference ID for tracking this transmutation"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "architect": {
+        "signature": "divine_supreme",
+        "name": "Divine Supreme",
+        "frequency": "432Hz"
+      },
+      "experience": {
+        "description": "The market rejected my scroll as 'too intense and complex'.",
+        "category": "rejection",
+        "intensity": 7.5,
+        "context": "Submitted manuscript to traditional publishers"
+      },
+      "intent": {
+        "target_asset": "The Book of Inversions: Scroll II",
+        "apply_griot_os": true,
+        "use_pds": true,
+        "validate_output": true
+      },
+      "metadata": {
+        "timestamp": "2025-11-29T09:00:00Z",
+        "tags": ["publishing", "rejection", "scroll"],
+        "reference_id": "TX-001"
+      }
+    }
+  ]
+}

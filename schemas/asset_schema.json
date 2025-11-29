@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://scrollfunnel.core/schemas/asset_schema.json",
+  "title": "Sovereign Asset Schema",
+  "description": "Schema for sovereign assets created through transmutation",
+  "type": "object",
+  "required": ["asset_id", "name", "type", "source_transmutation", "created_at"],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Unique identifier for this asset",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the asset",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "description": "Type of asset created",
+      "enum": [
+        "book",
+        "scroll",
+        "protocol",
+        "code",
+        "system",
+        "framework",
+        "product",
+        "service",
+        "art",
+        "music",
+        "course",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the asset"
+    },
+    "source_transmutation": {
+      "type": "object",
+      "description": "Reference to the source transmutation that created this asset",
+      "required": ["transmutation_id", "architect_signature"],
+      "properties": {
+        "transmutation_id": {
+          "type": "string",
+          "description": "ID of the source transmutation"
+        },
+        "architect_signature": {
+          "type": "string",
+          "description": "Signature of the architect who created this"
+        },
+        "extracted_code": {
+          "type": "string",
+          "description": "The code that powered this asset's creation"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this asset was created"
+    },
+    "frequency": {
+      "type": "string",
+      "description": "Frequency of this asset",
+      "enum": ["440Hz", "432Hz"],
+      "default": "432Hz"
+    },
+    "status": {
+      "type": "string",
+      "description": "Current status of the asset",
+      "enum": ["concept", "in_progress", "complete", "published", "archived"],
+      "default": "concept"
+    },
+    "content": {
+      "type": "object",
+      "description": "The actual content/implementation of the asset",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Text content"
+        },
+        "code": {
+          "type": "string",
+          "description": "Code content"
+        },
+        "file_path": {
+          "type": "string",
+          "description": "Path to file containing asset content"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL where asset is published"
+        }
+      }
+    },
+    "lineage": {
+      "type": "array",
+      "description": "Chain of transmutations that led to this asset",
+      "items": {
+        "type": "object",
+        "properties": {
+          "transmutation_id": {
+            "type": "string"
+          },
+          "pain_category": {
+            "type": "string"
+          },
+          "extracted_code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Metrics about the asset",
+      "properties": {
+        "pain_intensity_transmuted": {
+          "type": "number",
+          "description": "Total pain intensity converted to create this asset",
+          "minimum": 0.0
+        },
+        "frequency_score": {
+          "type": "number",
+          "description": "Average frequency score of source transmutations",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "impact_score": {
+          "type": "number",
+          "description": "Measured impact of the asset",
+          "minimum": 0.0
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "shared", "public"],
+          "default": "private"
+        },
+        "license": {
+          "type": "string",
+          "description": "License under which this asset is released"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "asset_id": "asset-001",
+      "name": "The Book of Inversions: Scroll II",
+      "type": "book",
+      "description": "A comprehensive guide to sacred reversal and pain-to-power transmutation",
+      "source_transmutation": {
+        "transmutation_id": "TX-001",
+        "architect_signature": "divine_supreme",
+        "extracted_code": "The Code of Immunity: Rejection is a filter for who is not meant to be here."
+      },
+      "created_at": "2025-11-29T09:30:00Z",
+      "frequency": "432Hz",
+      "status": "in_progress",
+      "content": {
+        "text": "Chapter 1: The Law of Sacred Reversal...",
+        "file_path": "/assets/scrolls/book_of_inversions_ii.md"
+      },
+      "lineage": [
+        {
+          "transmutation_id": "TX-001",
+          "pain_category": "rejection",
+          "extracted_code": "The Code of Immunity: Rejection is a filter for who is not meant to be here."
+        }
+      ],
+      "metrics": {
+        "pain_intensity_transmuted": 7.5,
+        "frequency_score": 0.95,
+        "impact_score": 0.0
+      },
+      "metadata": {
+        "tags": ["alchemy", "transmutation", "sovereignty"],
+        "visibility": "private",
+        "license": "All Rights Reserved"
+      }
+    }
+  ]
+}
